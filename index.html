@@ -1,0 +1,731 @@
+from pathlib import Path, PurePosixPath
+
+html = r"""<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Шпаргалка: окончания прилагательных в немецком</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --card2:#0f1730;
+      --text:#e8eefc;
+      --muted:#b7c3e6;
+      --line:rgba(255,255,255,.12);
+      --accent:#7aa2ff;
+      --accent2:#62d6ff;
+      --ok:#4ce3a2;
+      --bad:#ff6b6b;
+      --warn:#ffd166;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(122,162,255,.22), transparent 55%),
+                  radial-gradient(1000px 650px at 85% 20%, rgba(98,214,255,.18), transparent 55%),
+                  linear-gradient(180deg, #070b14, var(--bg));
+      color:var(--text);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    header{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom: 18px;
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    h1{
+      font-size: clamp(22px, 3.2vw, 36px);
+      letter-spacing:.2px;
+      margin:0;
+    }
+    .subtitle{
+      color:var(--muted);
+      max-width: 70ch;
+      margin:0;
+    }
+    .chips{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:6px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(122,162,255,.10), rgba(255,255,255,.02));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card .hd h2{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+    .card .bd{ padding: 14px 16px; }
+    .note{
+      color:var(--muted);
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+    .rule{
+      display:grid;
+      gap:10px;
+      padding:12px 12px;
+      background: rgba(0,0,0,.15);
+      border:1px solid var(--line);
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+    .rule strong{color: var(--text)}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      padding: 2px 7px;
+      border:1px solid var(--line);
+      border-bottom-color: rgba(255,255,255,.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btns{display:flex; gap:10px; flex-wrap:wrap}
+    button{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 600;
+    }
+    button:hover{ background: rgba(255,255,255,.10) }
+    button:active{ transform: translateY(1px) }
+    .mini{
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      font-weight: 600;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(122,162,255,.18);
+    }
+    .form{
+      display:grid;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 560px){ .row{grid-template-columns: 1fr} }
+    label{
+      font-size: 13px;
+      color: var(--muted);
+      display:block;
+      margin-bottom: 6px;
+    }
+    select{
+      width:100%;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: rgba(8,12,24,.65);
+      color: var(--text);
+      outline: none;
+    }
+    .result{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(76,227,162,.10), rgba(0,0,0,.10));
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .badge{
+      min-width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(76,227,162,.18);
+      border: 1px solid rgba(76,227,162,.35);
+      display:grid;
+      place-items:center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ok);
+    }
+    .result p{ margin:0 }
+    .result .muted{ color: var(--muted); font-size: 14px; margin-top: 4px }
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin: 10px 0 0;
+    }
+    .tab{
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      cursor:pointer;
+      user-select:none;
+      font-weight:700;
+      font-size: 13px;
+    }
+    .tab.active{
+      background: rgba(122,162,255,.16);
+      color: var(--text);
+      border-color: rgba(122,162,255,.45);
+    }
+    .tablewrap{ overflow:auto; border-radius: 14px; border:1px solid var(--line); background: rgba(0,0,0,.10); margin-top: 12px;}
+    table{
+      width:100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+    th, td{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      color: var(--text);
+      font-size: 13px;
+      background: rgba(255,255,255,.04);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td{
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .case{
+      color: var(--text);
+      font-weight: 800;
+    }
+    .end{
+      color: var(--text);
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      letter-spacing:.2px;
+    }
+    .legend{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .legend span{display:inline-flex; gap:8px; align-items:center}
+    .sq{
+      width:12px; height:12px; border-radius:4px; background: rgba(255,255,255,.08); border:1px solid var(--line)
+    }
+    .sq.ok{ background: rgba(76,227,162,.20); border-color: rgba(76,227,162,.35) }
+    .sq.acc{ background: rgba(122,162,255,.20); border-color: rgba(122,162,255,.35) }
+    .sq.warn{ background: rgba(255,209,102,.20); border-color: rgba(255,209,102,.35) }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .small{ font-size: 13px; color: var(--muted) }
+    .footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hr{ height:1px; background: var(--line); margin: 14px 0; }
+    @media print{
+      body{ background:white; color:#111; }
+      .card{ box-shadow:none; }
+      .chip, button, .tabs{ display:none !important; }
+      .wrap{ max-width: none; padding: 10px; }
+      table{ min-width: 0; }
+      th{ position: static; }
+      a{ color:#111; text-decoration:underline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Окончания прилагательных в немецком — шпаргалка</h1>
+        <p class="subtitle">
+          Быстрый «автопилот» для заполнения окончаний: сначала смотри на <b>артикль</b> (или его отсутствие),
+          затем на <b>падеж</b>, затем на <b>род / число</b>.
+        </p>
+        <div class="chips" aria-label="ключевые мысли">
+          <div class="chip">Шаг 1: что стоит перед прилагательным?</div>
+          <div class="chip">Шаг 2: именительный / родительный / дательный / винительный</div>
+          <div class="chip">Шаг 3: мужской / женский / средний / множественное число</div>
+        </div>
+      </div>
+      <div class="btns">
+        <button onclick="window.print()">Печать / PDF</button>
+        <button onclick="copyCheat()">Скопировать короткую шпаргалку</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="hd">
+          <h2>1) Алгоритм «в два взгляда»</h2>
+          <span class="pill"><span class="dot"></span> без лишней теории</span>
+        </div>
+        <div class="bd">
+          <div class="rule">
+            <div><strong>Шаг 1.</strong> Посмотри на слово перед прилагательным.</div>
+            <div class="small">
+              <span class="kbd">der / die / das / den / dem / des</span>,
+              <span class="kbd">dieser / jener / jeder</span> → это <b>группа “определённый артикль”</b>.<br/>
+              <span class="kbd">ein / kein / mein / dein / sein / ihr / unser / euer</span> → это <b>группа “ein-слова”</b>.<br/>
+              Ничего нет → <b>без артикля</b>.
+            </div>
+          </div>
+
+          <div class="rule">
+            <div><strong>Шаг 2.</strong> Определи падеж в русском смысле (и в скобках немецкое название).</div>
+            <div class="small">
+              <b>Именительный падеж</b> (Nominativ): “кто? что?”<br/>
+              <b>Винительный падеж</b> (Akkusativ): “кого? что?”<br/>
+              <b>Дательный падеж</b> (Dativ): “кому? чему? где?”<br/>
+              <b>Родительный падеж</b> (Genitiv): “кого? чего?” (часто после <span class="mono">wegen</span>, <span class="mono">trotz</span>, <span class="mono">während</span>)
+            </div>
+          </div>
+
+          <div class="rule">
+            <div><strong>Шаг 3.</strong> Выбери род / число существительного.</div>
+            <div class="small">
+              <b>Мужской род</b> (например: <span class="mono">der Text</span>) ·
+              <b>Женский род</b> (<span class="mono">die Firma</span>) ·
+              <b>Средний род</b> (<span class="mono">das Auto</span>) ·
+              <b>Множественное число</b> (<span class="mono">die Freunde</span>)
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="rule">
+            <div><strong>Самый полезный лайфхак №1:</strong> если перед прилагательным стоит определённый артикль, то <b>почти всегда окончание -en</b>.</div>
+            <div class="small">
+              Редкие исключения внизу в таблицах (там чаще будет <span class="end">-e</span>).
+            </div>
+          </div>
+
+          <div class="rule">
+            <div><strong>Самый полезный лайфхак №2 (ein-слова):</strong> мужской род в именительном падеже даёт <span class="end">-er</span>, средний род — <span class="end">-es</span>, женский род — почти всегда <span class="end">-e</span>.</div>
+            <div class="small">
+              Дательный падеж в группе ein-слов почти всегда даёт <span class="end">-en</span>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="hd">
+          <h2>2) Калькулятор окончания</h2>
+          <span class="pill"><span class="dot" style="background:var(--accent2); box-shadow: 0 0 0 4px rgba(98,214,255,.18)"></span> быстро проверить</span>
+        </div>
+        <div class="bd">
+          <p class="note">Выбери три вещи — и получишь окончание + пример.</p>
+
+          <div class="form">
+            <div>
+              <label for="group">Что стоит перед прилагательным?</label>
+              <select id="group">
+                <option value="def">Определённый артикль и похожие слова: der/die/das, den/dem/des, dieser, jeder…</option>
+                <option value="ein">Группа ein-слов: ein, kein, mein, dein, sein, ihr, unser, euer…</option>
+                <option value="none">Артикля нет (нулевой): просто “хороший текст”</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="case">Падеж</label>
+                <select id="case">
+                  <option value="nom">Именительный падеж (Nominativ)</option>
+                  <option value="akk">Винительный падеж (Akkusativ)</option>
+                  <option value="dat">Дательный падеж (Dativ)</option>
+                  <option value="gen">Родительный падеж (Genitiv)</option>
+                </select>
+              </div>
+              <div>
+                <label for="gender">Род / число существительного</label>
+                <select id="gender">
+                  <option value="m">Мужской род (например: der Text)</option>
+                  <option value="f">Женский род (например: die Firma)</option>
+                  <option value="n">Средний род (например: das Auto)</option>
+                  <option value="pl">Множественное число (например: die Freunde)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="result" id="result">
+              <div class="badge" id="badge">-</div>
+              <div>
+                <p><b>Окончание:</b> <span class="end" id="ending">—</span></p>
+                <p class="muted" id="example">Выбери параметры, чтобы увидеть пример.</p>
+              </div>
+            </div>
+
+            <div class="footer">
+              Пример строится на шаблоне: <span class="mono">[артикль] gut__ [существительное]</span>.
+              В реальной речи прилагательное меняй на нужное (interessant, neu, groß…).
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:16px;">
+      <div class="hd">
+        <h2>3) Таблицы окончаний (чтобы “просто заполнить”)</h2>
+        <div class="tabs" role="tablist" aria-label="таблицы">
+          <div class="tab active" data-tab="t-def">Определённый артикль</div>
+          <div class="tab" data-tab="t-ein">ein-слова</div>
+          <div class="tab" data-tab="t-none">Без артикля</div>
+        </div>
+      </div>
+      <div class="bd">
+        <div class="legend">
+          <span><span class="sq ok"></span> самое частое: <b>-en</b></span>
+          <span><span class="sq acc"></span> типичное “исключение”: <b>-e</b></span>
+          <span><span class="sq warn"></span> “особые” окончания: <b>-er / -es / -em</b></span>
+        </div>
+
+        <!-- DEF -->
+        <div id="t-def" class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Падеж</th>
+                <th>Мужской род</th>
+                <th>Женский род</th>
+                <th>Средний род</th>
+                <th>Множественное число</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="case">Именительный падеж (Nominativ)</td>
+                <td><span class="end">-e</span> → der gut<b>e</b> Text</td>
+                <td><span class="end">-e</span> → die gut<b>e</b> Firma</td>
+                <td><span class="end">-e</span> → das gut<b>e</b> Auto</td>
+                <td><span class="end">-en</span> → die gut<b>en</b> Freunde</td>
+              </tr>
+              <tr>
+                <td class="case">Винительный падеж (Akkusativ)</td>
+                <td><span class="end">-en</span> → den gut<b>en</b> Text</td>
+                <td><span class="end">-e</span> → die gut<b>e</b> Firma</td>
+                <td><span class="end">-e</span> → das gut<b>e</b> Auto</td>
+                <td><span class="end">-en</span> → die gut<b>en</b> Freunde</td>
+              </tr>
+              <tr>
+                <td class="case">Дательный падеж (Dativ)</td>
+                <td><span class="end">-en</span> → dem gut<b>en</b> Text</td>
+                <td><span class="end">-en</span> → der gut<b>en</b> Firma</td>
+                <td><span class="end">-en</span> → dem gut<b>en</b> Auto</td>
+                <td><span class="end">-en</span> → den gut<b>en</b> Freunden</td>
+              </tr>
+              <tr>
+                <td class="case">Родительный падеж (Genitiv)</td>
+                <td><span class="end">-en</span> → des gut<b>en</b> Textes</td>
+                <td><span class="end">-en</span> → der gut<b>en</b> Firma</td>
+                <td><span class="end">-en</span> → des gut<b>en</b> Autos</td>
+                <td><span class="end">-en</span> → der gut<b>en</b> Freunde</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- EIN -->
+        <div id="t-ein" class="tablewrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Падеж</th>
+                <th>Мужской род</th>
+                <th>Женский род</th>
+                <th>Средний род</th>
+                <th>Множественное число</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="case">Именительный падеж (Nominativ)</td>
+                <td><span class="end">-er</span> → ein gut<b>er</b> Text</td>
+                <td><span class="end">-e</span> → eine gut<b>e</b> Firma</td>
+                <td><span class="end">-es</span> → ein gut<b>es</b> Auto</td>
+                <td><span class="end">-en</span> → keine gut<b>en</b> Freunde</td>
+              </tr>
+              <tr>
+                <td class="case">Винительный падеж (Akkusativ)</td>
+                <td><span class="end">-en</span> → einen gut<b>en</b> Text</td>
+                <td><span class="end">-e</span> → eine gut<b>e</b> Firma</td>
+                <td><span class="end">-es</span> → ein gut<b>es</b> Auto</td>
+                <td><span class="end">-en</span> → keine gut<b>en</b> Freunde</td>
+              </tr>
+              <tr>
+                <td class="case">Дательный падеж (Dativ)</td>
+                <td><span class="end">-en</span> → einem gut<b>en</b> Text</td>
+                <td><span class="end">-en</span> → einer gut<b>en</b> Firma</td>
+                <td><span class="end">-en</span> → einem gut<b>en</b> Auto</td>
+                <td><span class="end">-en</span> → keinen gut<b>en</b> Freunden</td>
+              </tr>
+              <tr>
+                <td class="case">Родительный падеж (Genitiv)</td>
+                <td><span class="end">-en</span> → eines gut<b>en</b> Textes</td>
+                <td><span class="end">-en</span> → einer gut<b>en</b> Firma</td>
+                <td><span class="end">-en</span> → eines gut<b>en</b> Autos</td>
+                <td><span class="end">-en</span> → keiner gut<b>en</b> Freunde</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- NONE -->
+        <div id="t-none" class="tablewrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Падеж</th>
+                <th>Мужской род</th>
+                <th>Женский род</th>
+                <th>Средний род</th>
+                <th>Множественное число</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="case">Именительный падеж (Nominativ)</td>
+                <td><span class="end">-er</span> → gut<b>er</b> Text</td>
+                <td><span class="end">-e</span> → gut<b>e</b> Firma</td>
+                <td><span class="end">-es</span> → gut<b>es</b> Auto</td>
+                <td><span class="end">-e</span> → gut<b>e</b> Freunde</td>
+              </tr>
+              <tr>
+                <td class="case">Винительный падеж (Akkusativ)</td>
+                <td><span class="end">-en</span> → gut<b>en</b> Text</td>
+                <td><span class="end">-e</span> → gut<b>e</b> Firma</td>
+                <td><span class="end">-es</span> → gut<b>es</b> Auto</td>
+                <td><span class="end">-e</span> → gut<b>e</b> Freunde</td>
+              </tr>
+              <tr>
+                <td class="case">Дательный падеж (Dativ)</td>
+                <td><span class="end">-em</span> → gut<b>em</b> Text</td>
+                <td><span class="end">-er</span> → gut<b>er</b> Firma</td>
+                <td><span class="end">-em</span> → gut<b>em</b> Auto</td>
+                <td><span class="end">-en</span> → gut<b>en</b> Freunden</td>
+              </tr>
+              <tr>
+                <td class="case">Родительный падеж (Genitiv)</td>
+                <td><span class="end">-en</span> → gut<b>en</b> Textes</td>
+                <td><span class="end">-er</span> → gut<b>er</b> Firma</td>
+                <td><span class="end">-en</span> → gut<b>en</b> Autos</td>
+                <td><span class="end">-er</span> → gut<b>er</b> Freunde</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer">
+          <b>Важно для множественного числа в дательном падеже:</b> после <span class="mono">den</span> или <span class="mono">keinen</span> часто добавляется <span class="mono">-n</span> к существительному:
+          <span class="mono">den guten Freunden</span>, <span class="mono">keinen neuen Technologien</span> (если возможно по форме).
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px;">
+      <div class="hd">
+        <h2>4) Короткая шпаргалка (копируемая)</h2>
+        <span class="pill"><span class="dot" style="background:var(--warn); box-shadow: 0 0 0 4px rgba(255,209,102,.18)"></span> “на автопилоте”</span>
+      </div>
+      <div class="bd">
+        <div class="rule" id="cheat">
+          <div><b>Если стоит определённый артикль</b> (der/die/das, den/dem/des, dieser, jeder…):</div>
+          <div class="small">
+            Почти всегда ставь <span class="end">-en</span>.<br/>
+            Исключения, где будет <span class="end">-e</span>:<br/>
+            • Именительный падеж, единственное число: <span class="mono">der gut<b>e</b> Text / die gut<b>e</b> Firma / das gut<b>e</b> Auto</span><br/>
+            • Винительный падеж: женский и средний род: <span class="mono">die gut<b>e</b> Firma / das gut<b>e</b> Auto</span>
+          </div>
+          <div class="hr"></div>
+          <div><b>Если стоит ein-слово</b> (ein/kein/mein/dein/sein/ihr/unser/euer…):</div>
+          <div class="small">
+            • Мужской род: именительный падеж → <span class="end">-er</span>, винительный падеж → <span class="end">-en</span><br/>
+            • Женский род: в именительном и винительном падежах почти всегда <span class="end">-e</span><br/>
+            • Средний род: в именительном и винительном падежах почти всегда <span class="end">-es</span><br/>
+            • Дательный и родительный падежи: почти всегда <span class="end">-en</span>
+          </div>
+          <div class="hr"></div>
+          <div><b>Если артикля нет</b> (просто “хороший текст”):</div>
+          <div class="small">
+            • Именительный падеж: мужской род <span class="end">-er</span>, женский род <span class="end">-e</span>, средний род <span class="end">-es</span>, множественное число <span class="end">-e</span><br/>
+            • Винительный падеж: мужской род <span class="end">-en</span>, женский род <span class="end">-e</span>, средний род <span class="end">-es</span>, множественное число <span class="end">-e</span><br/>
+            • Дательный падеж: мужской/средний род <span class="end">-em</span>, женский род <span class="end">-er</span>, множественное число <span class="end">-en</span><br/>
+            • Родительный падеж: мужской/средний род <span class="end">-en</span>, женский род <span class="end">-er</span>, множественное число <span class="end">-er</span>
+          </div>
+        </div>
+        <p class="note">Хочешь — я под это сделаю тренировку “по одному предложению” и буду тебя проверять по этой же логике.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Таблица окончаний
+    const endings = {
+      def: { // определённый артикль
+        nom: { m: "e",  f: "e",  n: "e",  pl: "en" },
+        akk: { m: "en", f: "e",  n: "e",  pl: "en" },
+        dat: { m: "en", f: "en", n: "en", pl: "en" },
+        gen: { m: "en", f: "en", n: "en", pl: "en" }
+      },
+      ein: { // ein-слова
+        nom: { m: "er", f: "e",  n: "es", pl: "en" },
+        akk: { m: "en", f: "e",  n: "es", pl: "en" },
+        dat: { m: "en", f: "en", n: "en", pl: "en" },
+        gen: { m: "en", f: "en", n: "en", pl: "en" }
+      },
+      none: { // без артикля
+        nom: { m: "er", f: "e",  n: "es", pl: "e"  },
+        akk: { m: "en", f: "e",  n: "es", pl: "e"  },
+        dat: { m: "em", f: "er", n: "em", pl: "en" },
+        gen: { m: "en", f: "er", n: "en", pl: "er" }
+      }
+    };
+
+    const examples = {
+      def: {
+        nom: { m:"der gute Text", f:"die gute Firma", n:"das gute Auto", pl:"die guten Freunde" },
+        akk: { m:"den guten Text", f:"die gute Firma", n:"das gute Auto", pl:"die guten Freunde" },
+        dat: { m:"dem guten Text", f:"der guten Firma", n:"dem guten Auto", pl:"den guten Freunden" },
+        gen: { m:"des guten Textes", f:"der guten Firma", n:"des guten Autos", pl:"der guten Freunde" }
+      },
+      ein: {
+        nom: { m:"ein guter Text", f:"eine gute Firma", n:"ein gutes Auto", pl:"keine guten Freunde" },
+        akk: { m:"einen guten Text", f:"eine gute Firma", n:"ein gutes Auto", pl:"keine guten Freunde" },
+        dat: { m:"einem guten Text", f:"einer guten Firma", n:"einem guten Auto", pl:"keinen guten Freunden" },
+        gen: { m:"eines guten Textes", f:"einer guten Firma", n:"eines guten Autos", pl:"keiner guten Freunde" }
+      },
+      none: {
+        nom: { m:"guter Text", f:"gute Firma", n:"gutes Auto", pl:"gute Freunde" },
+        akk: { m:"guten Text", f:"gute Firma", n:"gutes Auto", pl:"gute Freunde" },
+        dat: { m:"gutem Text", f:"guter Firma", n:"gutem Auto", pl:"guten Freunden" },
+        gen: { m:"guten Textes", f:"guter Firma", n:"guten Autos", pl:"guter Freunde" }
+      }
+    };
+
+    function update(){
+      const g = document.getElementById("group").value;
+      const c = document.getElementById("case").value;
+      const s = document.getElementById("gender").value;
+
+      const end = endings[g][c][s];
+      const ex  = examples[g][c][s];
+
+      document.getElementById("ending").textContent = "-" + end;
+      document.getElementById("badge").textContent = end;
+      document.getElementById("example").innerHTML =
+        `<b>Пример:</b> <span class="mono">${ex}</span>`;
+    }
+
+    ["group","case","gender"].forEach(id => {
+      document.getElementById(id).addEventListener("change", update);
+    });
+    update();
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        const id = t.dataset.tab;
+        ["t-def","t-ein","t-none"].forEach(block => {
+          document.getElementById(block).style.display = (block===id) ? "block" : "none";
+        });
+      });
+    });
+
+    // Copy cheat
+    async function copyCheat(){
+      const text = document.getElementById("cheat").innerText
+        .replace(/\s+\n/g,"\n")
+        .trim();
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Скопировано в буфер обмена.");
+      }catch(e){
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("Скопировано (fallback).");
+      }
+    }
+    window.copyCheat = copyCheat;
+  </script>
+</body>
+</html>
+"""
+
+path = Path("/mnt/data/adjektiv_endungen_spickzettel.html")
+path.write_text(html, encoding="utf-8")
+str(path), path.stat().st_size
